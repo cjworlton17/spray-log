@@ -6,61 +6,76 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#1c2427">
+<meta name="apple-mobile-web-app-title" content="Spray log">
+<link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png"><link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0f4630">
 <style>/*LEAFLET_CSS*/</style>
 <style>
-:root{--ink:#1c2427;--mute:#566166;--line:#cfd6d8;--bg:#fff;--soft:#eff2f2;--sign:#ffc61a;--bad:#b3201b;--ok:#0b6b3a}
+:root{--ink:#16231d;--mute:#55635c;--line:#d5ddd8;--bg:#f3f6f4;--card:#fff;--soft:#e8eeea;--brand:#0f4630;--bad:#b0271f;--ok:#0c6b3c;--warm:#fff1d6}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html,body{height:100%;margin:0}
 body{font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);display:flex;flex-direction:column;-webkit-text-size-adjust:100%}
-h1,h2,h3{line-height:1.15;margin:0}h1{font-size:28px}h2{font-size:20px;margin:28px 0 10px}h3{font-size:16px}
+h1,h2,h3{line-height:1.2;margin:0;font-weight:680;letter-spacing:-.01em}h1{font-size:27px}h2{font-size:19px;margin:0 0 10px}h3{font-size:16px}
 p{margin:6px 0}
 button,input,select,textarea{font:inherit;color:inherit}
-button{min-height:46px;border:0;border-radius:10px;padding:8px 16px;font-weight:650;background:var(--soft);cursor:pointer;touch-action:manipulation}
-button.go{background:var(--sign)}button.dark{background:var(--ink);color:#fff}button.bad{color:var(--bad)}
+button{min-height:46px;border:1px solid var(--line);border-radius:10px;padding:8px 16px;font-weight:600;background:var(--card);cursor:pointer;touch-action:manipulation}
+button:active{filter:brightness(.94)}button:disabled{opacity:.45}
+button.go{background:var(--brand);border-color:var(--brand);color:#fff}button.dark{background:var(--ink);border-color:var(--ink);color:#fff}button.bad{color:var(--bad)}
 :focus-visible{outline:3px solid #1769e0;outline-offset:2px}
-input,select,textarea{width:100%;min-height:46px;border:1px solid #87949a;border-radius:8px;padding:8px 10px;background:#fff}
-label{display:block;font-size:14px;color:var(--mute);margin:10px 0}label input,label select,label textarea{color:var(--ink);font-size:16px;margin-top:3px}
+input,select,textarea{width:100%;min-height:46px;border:1px solid #8b9a92;border-radius:9px;padding:8px 10px;background:#fff}
+label{display:block;font-size:14px;color:var(--mute);margin:10px 0}label input,label select,label textarea{color:var(--ink);font-size:16px;margin-top:4px}
 main{flex:1;min-height:0;position:relative}
 .view{position:absolute;inset:0;overflow:auto;display:none}.view.on{display:block}
 #drive.on{display:flex;flex-direction:column}
-.pad{max-width:860px;margin:0 auto;padding:max(20px,env(safe-area-inset-top)) 16px 40px}
-nav{display:flex;background:var(--ink);padding-bottom:env(safe-area-inset-bottom)}
-nav button{flex:1;background:none;color:#c9d2d5;border-radius:0;min-height:54px}nav button[aria-current=page]{color:var(--ink);background:var(--sign)}
-#map{flex:1;min-height:120px;background:#dfe4e2;z-index:0}
-#top{background:var(--ink);color:#fff;padding:calc(8px + env(safe-area-inset-top)) 16px 8px;display:flex;gap:14px;align-items:center;justify-content:space-between}
-#top b{font-size:26px;font-variant-numeric:tabular-nums;line-height:1.1;display:block}#top span{font-size:13px;color:#c9d2d5}
-#warn{background:var(--bad);color:#fff;padding:8px 16px;font-weight:650}#warn:empty{display:none}
-#panel{padding:10px 12px 12px;background:#fff}
+.pad{max-width:860px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top)) 16px 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
+nav{display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;background:none;border:0;color:var(--mute);border-radius:0;min-height:58px;font-size:13px;padding:6px;display:grid;justify-items:center;gap:2px}
+nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+nav button[aria-current=page]{color:var(--brand);box-shadow:inset 0 3px var(--brand)}
+#map{flex:1;min-height:120px;background:#dfe5e1;z-index:0}
+#top{background:var(--brand);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:12px}
+#top b{font-size:26px;font-variant-numeric:tabular-nums;line-height:1.1;display:block;font-weight:680}#top span{font-size:13px;color:#c5dacf}
+#warn{background:var(--bad);color:#fff;padding:9px 16px;font-weight:600}#warn.soft{background:var(--warm);color:#5a3a00}#warn:empty{display:none}
+#panel{padding:12px;background:var(--card);border-top:1px solid var(--line)}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>button{flex:1 1 auto}
-#mixes{margin-bottom:8px}#mixes button{flex:1 1 0;color:var(--ink);border:3px solid var(--c);background:#fff;min-height:54px;line-height:1.15}#mixes button[aria-pressed=true]{background:var(--c)}
-#mixes small{display:block;font-weight:500;font-size:13px}
+#mixes{margin-bottom:8px}#mixes button{flex:1 1 0;border:2px solid var(--c);min-height:60px;line-height:1.2;padding:6px 8px}#mixes button[aria-pressed=true]{background:var(--c)}
+#mixes small{display:block;font-weight:500;font-size:13px;font-variant-numeric:tabular-nums}
 #boom{display:flex;gap:4px;margin-bottom:8px}
-#boom button{flex:var(--w) 1 0;min-width:40px;height:62px;padding:0;font-size:20px;border:3px solid var(--c);background:#fff;border-radius:6px 6px 14px 14px}
+#boom button{flex:var(--w) 1 0;min-width:36px;height:60px;padding:0;font-size:20px;border:2px solid var(--c);border-radius:6px 6px 14px 14px}
 #boom button[aria-pressed=true]{background:var(--c)}
+#live .row>button{padding-inline:8px}
 #road{flex:1 1 150px;width:auto}
-dialog{border:0;border-radius:16px;padding:20px;width:min(520px,calc(100vw - 24px));max-height:88vh;overflow:auto;color:var(--ink)}
-dialog::backdrop{background:#1c2427b0}
+dialog{border:0;border-radius:18px;padding:22px;width:min(520px,calc(100vw - 24px));max-height:88vh;overflow:auto;color:var(--ink);box-shadow:0 20px 60px #0006}
+dialog::backdrop{background:#16231dB0}
 .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
 .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 10px}
 .scroll{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:15px}th{text-align:left;font-size:13px;color:var(--mute);font-weight:600}th,td{padding:7px 8px 7px 0;border-bottom:1px solid var(--line);vertical-align:top}
+table{border-collapse:collapse;width:100%;font-size:15px}th{text-align:left;font-size:13px;color:var(--mute);font-weight:600}th,td{padding:8px 10px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}tr:last-child td{border-bottom:0}
 .n{text-align:right;font-variant-numeric:tabular-nums}
-.mix{border-top:6px solid var(--c);padding:12px 0 4px;margin-top:18px}
-.prod{display:grid;grid-template-columns:2fr 1.3fr .8fr 1fr 46px;gap:0 8px;align-items:end;min-width:540px}.prod label{margin:4px 0}.prod button{margin-bottom:4px;padding:0}
-.rec{display:block;width:100%;text-align:left;background:none;border-radius:0;border-bottom:1px solid var(--line);padding:14px 0;font-weight:400}.rec b{font-size:18px}
-.tag{display:inline-block;font-size:13px;font-weight:650;padding:1px 8px;border-radius:99px;background:var(--sign)}.tag.r{background:#fbe3e1;color:var(--bad)}
-.mute{color:var(--mute);font-size:14px}.miss{color:var(--bad);font-weight:650}.good{color:var(--ok)}
-.big{display:flex;flex-wrap:wrap;gap:8px 32px;margin:14px 0}.big b{display:block;font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums}
-#rmap{height:340px;margin:14px 0;z-index:0;background:#dfe4e2}
-#sig{border:1px solid #87949a;border-radius:8px;width:100%;height:130px;touch-action:none;display:block}
-.leaflet-touch .leaflet-control-layers-toggle,.leaflet-control-layers-toggle{width:auto;height:auto;padding:9px 12px;color:var(--ink);font-weight:650;font-size:15px;text-decoration:none}.leaflet-control-layers label{margin:0;padding:8px 6px;font-size:16px;color:var(--ink)}.leaflet-control-layers input{width:20px;height:20px;min-height:0;margin:0 8px 0 0;vertical-align:middle}
+.seg{display:flex;gap:4px;background:var(--soft);padding:4px;border-radius:12px;margin:16px 0}.seg button{flex:1;border:0;background:none;padding:6px 4px;min-height:44px;color:var(--mute)}.seg button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px #0003}
+.step{display:grid;grid-template-columns:46px minmax(0,1fr) 46px;margin-top:4px}.step button{padding:0;font-size:22px;background:var(--soft);border-color:#8b9a92}.step button:first-child{border-radius:9px 0 0 9px;border-right:0}.step button:last-child{border-radius:0 9px 9px 0;border-left:0}.step input::-webkit-inner-spin-button{display:none}.step input{appearance:textfield;-moz-appearance:textfield;padding:8px 2px;margin:0;border-radius:0;text-align:center;font-weight:650;font-size:18px}
+#rig{display:block;width:100%;height:170px;background:var(--soft);border-radius:10px;touch-action:manipulation}#rig [data-pick]{cursor:pointer}
+#sectab tbody tr{cursor:pointer}#sectab tr.sel td{background:var(--soft)}#sectab td:first-child{padding-left:8px}
+.note{background:var(--soft);border-radius:10px;padding:10px 12px;margin:10px 0;font-size:15px}.note.w{background:var(--warm);color:#5a3a00}
+.mixhead{display:flex;align-items:center;gap:8px}.mixhead .sw{width:16px;height:16px}
+.prod{border-top:1px solid var(--line);padding:8px 0;display:grid;grid-template-columns:2fr 1.2fr .8fr .9fr 46px;gap:0 8px;align-items:end}.prod label{margin:4px 0}.prod button{margin-bottom:4px;padding:0}
+.batch td b{font-size:18px}
+.rec{display:block;width:100%;text-align:left;border-radius:14px;padding:14px 16px;font-weight:400;margin:10px 0}.rec b{font-size:17px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:1px 9px;border-radius:99px;background:var(--warm);color:#5a3a00}.tag.r{background:#fbe3e1;color:var(--bad)}
+.mute{color:var(--mute);font-size:14px}.miss{color:var(--bad);font-weight:600}.good{color:var(--ok);font-weight:600}
+.big{display:flex;flex-wrap:wrap;gap:8px 32px}.big b{display:block;font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums}
+#rmap{height:340px;margin:0 0 10px;z-index:0;background:#dfe5e1;border-radius:10px}
+#sig{border:1px solid #8b9a92;border-radius:9px;width:100%;height:130px;touch-action:none;display:block;background:#fff}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--c);margin-right:6px;flex:none}
+.leaflet-touch .leaflet-control-layers-toggle,.leaflet-control-layers-toggle{width:auto;height:auto;padding:9px 12px;color:var(--ink);font-weight:600;font-size:15px;text-decoration:none}
+.leaflet-control-layers label{margin:0;padding:8px 6px;font-size:16px;color:var(--ink)}.leaflet-control-layers input{width:20px;height:20px;min-height:0;margin:0 8px 0 0;vertical-align:middle}
 .leaflet-control-layers-toggle::before{content:"Map"}
-.sw{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--c);margin-right:6px}
-.truck{width:22px;height:22px;border-radius:50% 50% 50% 50%/70% 70% 30% 30%;background:var(--sign);border:3px solid var(--ink)}
-@media(min-width:800px){#drive.on{display:grid;grid-template:auto auto 1fr/minmax(0,1fr) 420px}#top,#warn{grid-column:1/-1}#map{grid-row:3}#panel{grid-row:3;overflow:auto;padding:16px}}
-@media(max-width:620px){.prod{min-width:0;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 46px;padding-bottom:12px}.prod label:nth-child(1){grid-column:1/-1}.prod label:nth-child(2){grid-column:1/-1}}
-@media print{body,main{display:block;height:auto}.view{position:static;overflow:visible}nav,.noprint,.leaflet-control-container .leaflet-top{display:none!important}.pad{padding:0;max-width:none}h2{break-after:avoid}tr,#rmap{break-inside:avoid}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.truck{width:22px;height:22px;border-radius:50% 50% 50% 50%/70% 70% 30% 30%;background:#fff;border:4px solid var(--brand);box-shadow:0 1px 4px #0008}
+@media(max-width:620px){.prod{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 46px;padding-bottom:12px}.prod label:nth-child(1),.prod label:nth-child(2){grid-column:1/-1}}
+@media(min-width:800px){#drive.on{display:grid;grid-template:auto auto 1fr/minmax(0,1fr) 420px}#top,#warn{grid-column:1/-1}#top{justify-content:start;gap:56px}#map{grid-row:3}#panel{grid-row:3;overflow:auto;padding:16px;border:0;border-left:1px solid var(--line)}}
+@media print{body,main{display:block;height:auto;background:#fff}.view{position:static;overflow:visible}nav,.noprint,.leaflet-control-container .leaflet-top{display:none!important}.pad{padding:0;max-width:none}.card{border:0;padding:0;margin:18px 0}h2{break-after:avoid}tr,#rmap{break-inside:avoid}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 </head>
 <body>
@@ -82,7 +97,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}th{text-align:left;font
 <section class="view" id="records"><div class="pad" id="recs"></div></section>
 <section class="view" id="setup"><div class="pad" id="set"></div></section>
 </main>
-<nav><button data-v="drive" aria-current="page">Drive</button><button data-v="records">Records</button><button data-v="setup">Setup</button></nav>
+<nav><button data-v="drive" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 20l7-4 7 4z"/></svg>Drive</button><button data-v="records"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9 11h7M9 15h7"/></svg>Records</button><button data-v="setup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg>Setup</button></nav>
 <dialog id="dlg"><form method="dialog" id="df"></form></dialog>
 <script>/*LEAFLET_JS*/</script>
 <script>
@@ -113,10 +128,12 @@ const put=async(k,v)=>{try{await tx("readwrite",s=>s.put(v,k));saveFailed=false;
 const allJobs=async()=>(await tx("readonly",s=>s.getAll(IDBKeyRange.bound("job:","job:~")))).sort((a,b)=>b.start-a.start);
 
 /* ---------- setup ---------- */
-const fresh=()=>({truck:"Truck 1",back:0,applicator:"",license:"",supervisor:"",customer:"",address:"",property:"County road right-of-way",wps:"Not applicable (roadside)",
-  mixes:[{id:"bare",name:"Bareground",weeds:"",products:[]},{id:"broad",name:"Broadleaf",weeds:"",products:[]}],
+// method "tank": products are mixed in the tank, so use follows gallons sprayed. "inject": the console meters each product per acre.
+const newMix=(id,name)=>({id,name,weeds:"",method:"tank",tank:"",gpa:"",products:[]});
+const fresh=()=>({truck:"Truck 1",back:0,speed:"",chain:true,applicator:"",license:"",supervisor:"",customer:"",address:"",property:"County road right-of-way",wps:"Not applicable (roadside)",
+  mixes:[newMix("bare","Bareground"),newMix("broad","Broadleaf")],
   // Placeholder geometry: feet right of the truck's centre line, then width.
-  sections:[[3,2,"bare"],[5,2,"bare"],[7,2,"bare"],[9,2,"bare"],[11,4,"broad"],[15,4,"broad"],[19,3,"broad"]].map(([start,w,mix])=>({start,w,mix})),
+  sections:[[3,2,"bare"],[5,2,"bare"],[7,2,"bare"],[9,2,"bare"],[11,4,"broad"],[15,4,"broad"],[19,3,"broad"]].map(([start,w,mix])=>({start,w,mix,gpm:""})),
   measured:false,layers:[]});
 let cfg=fresh(), job=null, on=0, last=null, sim=null, watch=null, lock=null, dirty=false, noSpray="";
 const color=(mixes,id)=>COLORS[Math.max(0,mixes.findIndex(m=>m.id===id))%COLORS.length];
@@ -126,21 +143,22 @@ const snap=()=>structuredClone({mixes:cfg.mixes,sections:cfg.sections,back:cfg.b
    point = [lat, lon, time, mask, setupIndex, roadIndex]; the mask covers the stretch from this point to the next.
    mask -1 = GPS gap: distance unknown, never counted as sprayed. */
 const totals=j=>{
-  const t={driven:0,sprayed:0,acres:0,gaps:0,gapM:0,mix:{},road:{},sec:{}};
+  const t={driven:0,sprayed:0,acres:0,gaps:0,gapM:0,mix:{},road:{},gal:{},flowAc:{}};
   for(let i=1;i<j.pts.length;i++){
     const a=j.pts[i-1],b=j.pts[i],m=a[3],d=dist(a,b);
     if(m<0){t.gaps++;t.gapM+=d;continue}
+    const min=Math.max(0,b[2]-a[2])/6e4;
     const r=t.road[a[5]]??={driven:0,sprayed:0,acres:0,mix:{}};
     t.driven+=d;r.driven+=d;if(m>0){t.sprayed+=d;r.sprayed+=d}
-    j.setups[a[4]].sections.forEach((s,k)=>{if(m>>k&1){const ac=s.w*FT*d/ACRE;t.acres+=ac;r.acres+=ac;r.mix[s.mix]=(r.mix[s.mix]||0)+ac;t.mix[s.mix]=(t.mix[s.mix]||0)+ac;t.sec[k]=(t.sec[k]||0)+ac}});
+    j.setups[a[4]].sections.forEach((s,k)=>{if(m>>k&1){const ac=s.w*FT*d/ACRE;t.acres+=ac;r.acres+=ac;r.mix[s.mix]=(r.mix[s.mix]||0)+ac;t.mix[s.mix]=(t.mix[s.mix]||0)+ac;if(num(s.gpm)){t.gal[s.mix]=(t.gal[s.mix]||0)+num(s.gpm)*min;t.flowAc[s.mix]=(t.flowAc[s.mix]||0)+ac}}});
   }
   for(const s of j.spots){const ac=s.sqft/43560;t.acres+=ac;t.mix[s.mix]=(t.mix[s.mix]||0)+ac}
   return t;
 };
 /* Product totals are summed stretch by stretch so a rate changed mid-job is honoured. */
 const products=j=>{
-  const out={},add=(set,id,ac)=>{const m=set.mixes.find(x=>x.id===id);for(const p of m?.products||[]){if(!p.name)continue;const k=[p.name,p.epa,p.unit].join("|"),o=out[k]??={key:k,name:p.name,epa:p.epa,unit:p.unit,mix:m.name,calc:0,acres:0,noRate:false};o.calc+=num(p.rate)*ac;o.acres+=ac;if(!num(p.rate))o.noRate=true}};
-  for(let i=1;i<j.pts.length;i++){const a=j.pts[i-1];if(a[3]>0){const d=dist(a,j.pts[i]),s=j.setups[a[4]];s.sections.forEach((x,k)=>{if(a[3]>>k&1)add(s,x.mix,x.w*FT*d/ACRE)})}}
+  const out={},add=(set,id,ac,gal)=>{const m=set.mixes.find(x=>x.id===id);for(const p of m?.products||[]){if(!p.name)continue;const k=[p.name,p.epa,p.unit].join("|"),o=out[k]??={key:k,name:p.name,epa:p.epa,unit:p.unit,mix:m.name,calc:0,acres:0,target:num(p.rate),flow:false,noRate:false};if(gal!=null){o.calc+=gal*num(p.rate)/num(m.gpa);o.flow=true}else o.calc+=num(p.rate)*ac;o.acres+=ac;if(!num(p.rate))o.noRate=true}};
+  for(let i=1;i<j.pts.length;i++){const a=j.pts[i-1];if(a[3]>0){const d=dist(a,j.pts[i]),s=j.setups[a[4]];s.sections.forEach((x,k)=>{if(a[3]>>k&1){const m=s.mixes.find(y=>y.id===x.mix);add(s,x.mix,x.w*FT*d/ACRE,byFlow(m,x)?num(x.gpm)*Math.max(0,j.pts[i][2]-a[2])/6e4:null)}})}}
   for(const s of j.spots)add(j.setups[s.setup],s.mix,s.sqft/43560);
   return Object.values(out);
 };
@@ -149,7 +167,7 @@ const runs=(pts,max=250)=>{ // consecutive stretches with the same state
   while(i<pts.length-1){let e=i+1;while(e<pts.length-1&&e-i<max&&[3,4,5].every(k=>pts[e][k]===pts[i][k]))e++;out.push({p:pts.slice(i,e+1),mask:pts[i][3],setup:pts[i][4],road:pts[i][5]});i=e}
   return out;
 };
-const swath=(p,s,back)=>{ // polygon ring for one section along a run
+const swath=(p,s,back)=>{p=p.filter((q,i)=>!i||q[0]!==p[i-1][0]||q[1]!==p[i-1][1]); // polygon ring for one section along a run
   const kx=Math.cos(p[0][0]*rad)*rad*R,ky=rad*R,xy=p.map(q=>[(q[1]-p[0][1])*kx,(q[0]-p[0][0])*ky]),L=[],Q=[];
   const dir=(a,b)=>{const h=Math.hypot(b[0]-a[0],b[1]-a[1])||1;return[(b[0]-a[0])/h,(b[1]-a[1])/h]};
   xy.forEach((c,i)=>{
@@ -159,6 +177,14 @@ const swath=(p,s,back)=>{ // polygon ring for one section along a run
   });
   return L.concat(Q.reverse());
 };
+
+/* ---------- tank mix and flow ----------
+   GPM = GPA x mph x width(ft) / 495 */
+const gpaAt=(gpm,mph,w)=>mph>0&&w>0?gpm*495/(mph*w):0;
+const byFlow=(m,s)=>m?.method==="tank"&&num(m.gpa)>0&&num(s?.gpm)>0;
+const PER={"fl oz":[128,"gal"],pt:[8,"gal"],qt:[4,"gal"],oz:[16,"lb"]};
+const amt=(v,u)=>{const p=PER[u];return fix(v,v>=100?0:2).replace(/\.00$/,"")+" "+u+(p&&v>=p[0]?` (${fix(v/p[0])} ${p[1]})`:"")};
+const batch=(m,gal)=>m.products.filter(p=>p.name).map(p=>({...p,need:num(m.gpa)&&num(p.rate)?gal/num(m.gpa)*num(p.rate):null}));
 
 /* ---------- maps ---------- */
 const USGS=n=>`https://basemap.nationalmap.gov/arcgis/rest/services/${n}/MapServer/tile/{z}/{y}/{x}`;
@@ -170,7 +196,8 @@ const makeMap=el=>{
   base["Street map"].addTo(m);L.control.layers(base,null,{position:"topright"}).addTo(m);
   m.attributionControl.setPrefix(false);return m;
 };
-const drawRun=(r,setups,g)=>{
+const still=p=>p.every(q=>q[0]===p[0][0]&&q[1]===p[0][1]); // parked: time passes, no ground covered
+const drawRun=(r,setups,g)=>{if(still(r.p))return;
   const line=r.p.map(q=>[q[0],q[1]]);
   if(r.mask<0)L.polyline(line,{color:"#b3201b",weight:3,dashArray:"3 8"}).addTo(g);
   else if(!r.mask){L.polyline(line,{color:"#1c2427",weight:5}).addTo(g);L.polyline(line,{color:"#fff",weight:2.5}).addTo(g)}
@@ -187,12 +214,12 @@ const drawAll=()=>{done.clearLayers();cur.clearLayers();runAt=0;if(!job)return;c
 const drawTail=()=>{const rs=runs(job.pts.slice(runAt));cur.clearLayers();rs.forEach((r,i)=>{if(i<rs.length-1){drawRun(r,job.setups,done);runAt+=r.p.length-1}else drawRun(r,job.setups,cur)})};
 
 /* ---------- GPS ---------- */
-let gpsErr="";
+let gpsErr="", mph=0;
 const now=()=>sim?sim.t:Date.now();
-const mark=()=>[last.lat,last.lon,last.t,on,job.setups.length-1,job.roads.length-1];
-const push=()=>{ // record the current position with the current switch state
-  if(!job||!last)return;const p=mark(),z=job.pts.at(-1);
-  if(z&&z[0]===p[0]&&z[1]===p[1])job.pts[job.pts.length-1]=p;else job.pts.push(p);
+const mark=t=>[last.lat,last.lon,t??last.t,on,job.setups.length-1,job.roads.length-1];
+const push=t=>{ // record the current position with the current switch state
+  if(!job||!last)return;const p=mark(t),z=job.pts.at(-1);
+  if(z&&z[2]>=p[2]&&z[0]===p[0]&&z[1]===p[1])job.pts[job.pts.length-1]=p;else job.pts.push(p);
   dirty=true;drawTail();
 };
 const onFix=f=>{
@@ -200,7 +227,7 @@ const onFix=f=>{
   if(f.acc>30){warn("GPS is too weak to log ("+Math.round(f.acc/FT)+" ft). Waiting for a better signal.");return}
   const prev=last,moved=prev?dist([prev.lat,prev.lon],[f.lat,f.lon]):0,dt=prev?(f.t-prev.t)/1000:0;
   let sp=f.speed;if(sp==null||!isFinite(sp))sp=dt>0&&dt<10?moved/dt:0;
-  $("#mph").textContent=(sp*2.23694).toFixed(1);
+  mph=sp*2.23694;$("#mph").textContent=mph.toFixed(1);rates();
   if(job){
     if(prev&&dt>10&&moved>15&&job.pts.length){ // phone slept or signal dropped
       const z=job.pts.at(-1);if(z[0]===prev.lat&&z[1]===prev.lon)z[3]=-1;else{const p=mark();p[3]=-1;job.pts.push(p)}
@@ -251,18 +278,25 @@ const parseLayer=(text,name)=>{
 /* ---------- drive screen ---------- */
 const warn=extra=>{
   const c=job?.cond.at(-1),stale=job&&(!c||now()-c.t>36e5)?(c?"Wind reading is over an hour old.":"No wind reading logged yet."):"";
-  $("#warn").textContent=saveFailed?"This phone could not save the log. Free up storage or download your records now.":gpsErr||extra||noSpray||stale||(sim?"Practice drive: simulated GPS, not a real record.":"");
+  $("#warn").classList.toggle("soft",!saveFailed&&!gpsErr&&!extra&&!noSpray);
+  $("#warn").textContent=saveFailed?"This phone could not save the log. Free up storage or download your records now.":gpsErr||extra||noSpray||heavy||stale||(sim?"Practice drive: simulated GPS, not a real record.":"");
 };
 let shownAt=0;
 const show=force=>{if(!job){$("#ac").textContent="0.00";$("#mi").textContent="0.0";return}if(!force&&Date.now()-shownAt<900)return;shownAt=Date.now();const t=totals(job);$("#ac").textContent=t.acres.toFixed(2);$("#mi").textContent=(t.driven/MILE).toFixed(1)};
 const boom=()=>{
   const order=cfg.sections.map((s,i)=>({...s,i})).sort((a,b)=>a.start-b.start);
   $("#boom").innerHTML=order.map(s=>`<button style="--w:${num(s.w)||1};--c:${color(cfg.mixes,s.mix)}" data-s="${s.i}" aria-pressed="${!!(on>>s.i&1)}" aria-label="Section ${s.i+1}">${s.i+1}</button>`).join("");
-  $("#mixes").innerHTML=cfg.mixes.map(m=>{const k=maskOf(m.id);if(!k)return"";const nums=cfg.sections.map((s,i)=>s.mix===m.id?i+1:0).filter(Boolean);return`<button data-m="${esc(m.id)}" style="--c:${color(cfg.mixes,m.id)}" aria-pressed="${(on&k)===k}">${esc(m.name)}<small>${(on&k)===k?"On":on&k?"Partly on":"Off"} · sections ${nums.join(", ")}</small></button>`}).join("");
-  $("#idle").hidden=!!job;$("#idle").style.display=job?"none":"";$("#live").hidden=!job;
+  $("#mixes").innerHTML=cfg.mixes.map(m=>{const k=maskOf(m.id);if(!k)return"";return`<button data-m="${esc(m.id)}" style="--c:${color(cfg.mixes,m.id)}" aria-pressed="${(on&k)===k}">${esc(m.name)}<small><span data-r="${esc(m.id)}"></span></small></button>`}).join("");
+  $("#idle").hidden=!!job;$("#idle").style.display=job?"none":"";$("#live").hidden=!job;rates();
 };
+/* Text only: rebuilding the buttons on every GPS fix would swallow taps. */
+let heavy="";
+const rates=()=>{heavy="";for(const m of cfg.mixes){const el=$$("[data-r]").find(e=>e.dataset.r===m.id);if(!el)continue;
+  const all=cfg.sections.filter(s=>s.mix===m.id),act=cfg.sections.filter((s,i)=>s.mix===m.id&&on>>i&1),set=act.length?act:all,gpm=set.reduce((n,s)=>n+num(s.gpm),0),w=set.reduce((n,s)=>n+num(s.w),0),full=set.every(s=>num(s.gpm)),g=full&&mph>2?gpaAt(gpm,mph,w):0,t=num(m.gpa);
+  el.textContent=(act.length?act.length<all.length?act.length+" of "+all.length+" on":"On":"Off")+(full&&gpm?" · "+fix(gpm,1)+" GPM":"")+(act.length&&g?" · "+fix(g,0)+" GPA":"");
+  if(act.length&&g&&t&&m.method==="tank"&&Math.abs(g-t)/t>.15)heavy=`${m.name}: ${fix(g,0)} GPA at this speed, target ${fix(t,0)}. Target speed is ${fix(gpm*495/(t*w),1)} mph.`}};
 const maskOf=id=>cfg.sections.reduce((m,s,i)=>s.mix===id?m|1<<i:m,0);
-const flip=v=>{if(!job){say("Start a job first","The sections record only while a job is running.");return}on=v;push();boom();show(true);navigator.vibrate?.(20)};
+const flip=v=>{if(!job){say("Start a job first","The sections record only while a job is running.");return}on=v;push(Math.max(now(),last?.t||0));boom();show(true);navigator.vibrate?.(20)};
 $("#boom").onclick=e=>{const b=e.target.closest("[data-s]");if(b)flip(on^1<<b.dataset.s)};
 $("#mixes").onclick=e=>{const b=e.target.closest("[data-m]");if(b){const k=maskOf(b.dataset.m);flip((on&k)===k?on&~k:on|k)}};
 $("#offBtn").onclick=()=>flip(0);
@@ -275,7 +309,7 @@ const ask=(html,okText="Save",danger)=>new Promise(res=>{
   const d=$("#dlg"),f=$("#df");f.innerHTML=html+`<div class="row" style="margin-top:16px"><button class="go" value="ok">${okText}</button>${danger===null?"":'<button value="no" formnovalidate>Cancel</button>'}</div>`;
   d.onclose=()=>res(d.returnValue==="ok"?Object.fromEntries(new FormData(f)):null);d.returnValue="";d.showModal();
 });
-const say=(h,p)=>ask(`<h2 style="margin-top:0">${esc(h)}</h2><p>${esc(p)}</p>`,"OK",null);
+const say=(h,p)=>ask(`<h2>${esc(h)}</h2><p>${esc(p)}</p>`,"OK",null);
 const inp=(l,n,v="",a="")=>`<label>${l}<input name="${n}" id="f-${n}" value="${esc(v)}" ${a}></label>`;
 const sel=(l,n,o,v)=>`<label>${l}<select name="${n}" id="f-${n}">${o.map(x=>{const[a,b]=Array.isArray(x)?x:[x,x];return`<option value="${esc(a)}"${a===v?" selected":""}>${esc(b)}</option>`}).join("")}</select></label>`;
 const NUM='type="number" inputmode="decimal" step="any"';
@@ -285,26 +319,28 @@ const newJob=simulated=>({id:uid(),sim:simulated,start:now(),end:null,truck:cfg.
 const begin=j=>{job=j;on=0;drawAll();if(last)push();boom();show(true);$("#road").value=j.roads.at(-1);follow=true;save(true);awake();warn()};
 $("#startBtn").onclick=async()=>{
   locate();
-  const gaps=[!cfg.measured&&"section positions and widths have not been confirmed",!cfg.mixes.some(m=>m.products.some(p=>p.name&&num(p.rate)))&&"no products or rates are entered"].filter(Boolean);
-  const r=await ask(`<h2 style="margin-top:0">Start job</h2>${gaps.length?`<p class="miss">In Setup, ${gaps.join(" and ")}. The log will be off until that is fixed.</p>`:""}${inp("Applicator","applicator",cfg.applicator,"required")}${inp("License number","license",cfg.license)}${inp("Road","road")}${condForm()}`,"Start");
+  const gaps=[!cfg.measured&&"section positions and widths have not been confirmed",!cfg.mixes.some(m=>m.products.some(p=>p.name&&num(p.rate)))&&"no products or rates are entered",cfg.mixes.some(m=>m.method==="tank"&&maskOf(m.id)&&(!num(m.gpa)||cfg.sections.some(s=>s.mix===m.id&&!num(s.gpm))))&&"target GPA or section GPM is missing for a tank mix"].filter(Boolean);
+  const r=await ask(`<h2>Start job</h2>${gaps.length?`<p class="miss">In Setup, ${gaps.join("; ")}. The log will be off until that is fixed.</p>`:""}${inp("Applicator","applicator",cfg.applicator,"required")}${inp("License number","license",cfg.license)}${inp("Road","road")}${condForm()}`,"Start");
   if(!r)return;cfg.applicator=r.applicator.trim();cfg.license=r.license.trim();put("cfg",cfg);
   const j=newJob(false);j.roads=[r.road.trim()];addCond(j,r);begin(j);
 };
-$("#condBtn").onclick=async()=>{const r=await ask(`<h2 style="margin-top:0">Wind and temperature</h2><p class="mute">Read at the site. The time is stamped when you save.</p>`+condForm(job.cond.at(-1)));if(r&&job){addCond(job,r);save(true);warn()}};
+$("#condBtn").onclick=async()=>{const r=await ask(`<h2>Wind and temperature</h2><p class="mute">Read at the site. The time is stamped when you save.</p>`+condForm(job.cond.at(-1)));if(r&&job){addCond(job,r);save(true);warn()}};
 $("#loadBtn").onclick=async()=>{
-  const id=(await ask(`<h2 style="margin-top:0">Tank load</h2>`+sel("Mix","mix",cfg.mixes.map(m=>[m.id,m.name])),"Next"))?.mix;if(!id||!job)return;
-  const m=cfg.mixes.find(x=>x.id===id),ps=m.products.filter(p=>p.name);
-  const r=await ask(`<h2 style="margin-top:0">${esc(m.name)} load</h2>${inp("Water, gallons","water","",NUM+' min="0"')}${ps.map((p,i)=>inp(`${esc(p.name)}, ${esc(p.unit)}`,"p"+i,"",NUM+' min="0"')).join("")}${inp("Note","note")}`);
-  if(r&&job){job.loads.push({t:now(),mix:m.name,water:num(r.water),items:ps.map((p,i)=>({name:p.name,unit:p.unit,amt:num(r["p"+i])})).filter(x=>x.amt),note:r.note});save(true)}
+  const id=(await ask(`<h2>Tank load</h2>`+sel("Mix","mix",cfg.mixes.map(m=>[m.id,m.name])),"Next"))?.mix;if(!id||!job)return;
+  const m=cfg.mixes.find(x=>x.id===id),tank=m.method==="tank",ps=batch(m,num(m.tank));
+  const wait=ask(`<h2>${esc(m.name)} load</h2>${tank?`<p class="mute">${num(m.gpa)?"Amounts are worked out from your rates. Change any that differ from what you put in.":"Add a target GPA in Setup to have amounts worked out."}</p>`:""}${inp(tank?"Total mixture, gallons":"Water, gallons","water",m.tank,NUM+' min="0" required')}${ps.map((p,i)=>inp(`${esc(p.name)}, ${esc(p.unit)}`,"p"+i,tank&&p.need!=null?+p.need.toFixed(2):"",NUM+' min="0"')).join("")}${inp("Note","note")}`);
+  if(tank)$("#f-water").oninput=e=>batch(m,num(e.target.value)).forEach((p,i)=>{if(p.need!=null)$("#f-p"+i).value=+p.need.toFixed(2)});
+  const r=await wait;
+  if(r&&job){job.loads.push({t:now(),mix:m.name,tank,water:num(r.water),items:ps.map((p,i)=>({name:p.name,unit:p.unit,amt:num(r["p"+i])})).filter(x=>x.amt),note:r.note});save(true)}
 };
 $("#spotBtn").onclick=async()=>{
   if(!last){say("Waiting for GPS","A handgun spot needs a location.");return}const at={lat:last.lat,lon:last.lon};
-  const r=await ask(`<h2 style="margin-top:0">Handgun spot</h2><p class="mute">Saved at your current location.</p>${sel("Mix","mix",cfg.mixes.map(m=>[m.id,m.name]))}${inp("Weed","weed")}${inp("Area treated, square feet","sqft","",NUM+' min="1" required')}${inp("Note","note")}`);
+  const r=await ask(`<h2>Handgun spot</h2><p class="mute">Saved at your current location.</p>${sel("Mix","mix",cfg.mixes.map(m=>[m.id,m.name]))}${inp("Weed","weed")}${inp("Area treated, square feet","sqft","",NUM+' min="1" required')}${inp("Note","note")}`);
   if(r&&job){const s={...at,t:now(),mix:r.mix,weed:r.weed,sqft:num(r.sqft),note:r.note,setup:job.setups.length-1};job.spots.push(s);drawSpot(s,job,done);show(true);save(true)}
 };
 $("#endBtn").onclick=async()=>{
-  if(!await ask(`<h2 style="margin-top:0">End this job?</h2><p>All sections turn off and the record is saved.</p>`,"End job")||!job)return;
-  on=0;push();job.end=now();const j=job;if(!await put("job:"+j.id,j)){say("Not saved","The phone refused to save this record. Free up storage, then end the job again.");return}
+  if(!await ask(`<h2>End this job?</h2><p>All sections turn off and the record is saved.</p>`,"End job")||!job)return;
+  on=0;push(Math.max(now(),last?.t||0));job.end=now();const j=job;if(!await put("job:"+j.id,j)){say("Not saved","The phone refused to save this record. Free up storage, then end the job again.");return}
   await del("active");job=null;if(sim){clearInterval(sim.h);sim=null;last=null;$("#gps").textContent="Off";locate()}lock?.release();boom();drawAll();show();warn();openRec(j.id);
 };
 const save=async force=>{if(job&&(dirty||force)){dirty=false;await put("active",job)}};
@@ -317,8 +353,8 @@ $("#simBtn").onclick=()=>{const c=last?[last.lat,last.lon]:[42.905,-112.39];if(w
 /* ---------- records ---------- */
 const recList=async()=>{
   const js=await allJobs(),box=$("#recs");
-  box.innerHTML=`<h1>Records</h1><p class="mute">Kept only in this browser. Download each record at the end of the day; phones can clear browser data.</p>${js.length?js.map(j=>{const t=totals(j);return`<button class="rec" data-id="${esc(j.id)}"><b>${day(j.start)}</b> ${j.sim?'<span class="tag">Practice</span>':j.out?"":'<span class="tag r">Not downloaded</span>'}<br>${esc(j.truck)} · ${esc(j.applicator||"No applicator")} · ${fix(t.acres)} acres · ${fix(t.driven/MILE,1)} miles<br><span class="mute">${esc([...new Set(j.roads)].filter(Boolean).join(", "))}</span></button>`}).join(""):"<h2>No records yet</h2><p>Finish a job on the Drive screen and it appears here.</p>"}
-  <h2>All records</h2><div class="row"><button id="bk">Download backup</button><button id="rs">Add from backup</button></div><p class="mute">Use a backup to move records from the second truck's phone onto one device.</p><input type="file" id="rf" accept=".json,application/json" hidden>`;
+  box.innerHTML=`<h1>Records</h1><p class="mute">Kept only in this browser. Download each record at the end of the day; phones can clear browser data.</p>${js.length?js.map(j=>{const t=totals(j);return`<button class="rec" data-id="${esc(j.id)}"><b>${day(j.start)}</b> ${j.sim?'<span class="tag">Practice</span>':j.out?"":'<span class="tag r">Not downloaded</span>'}<br>${esc(j.truck)} · ${esc(j.applicator||"No applicator")} · ${fix(t.acres)} acres · ${fix(t.driven/MILE,1)} miles<br><span class="mute">${esc([...new Set(j.roads)].filter(Boolean).join(", "))}</span></button>`}).join(""):'<div class="card"><h2>No records yet</h2><p>Finish a job on the Drive screen and it appears here.</p></div>'}
+  <div class="card"><h2>All records</h2><div class="row"><button id="bk">Download backup</button><button id="rs">Add from backup</button></div><p class="mute">Use a backup to move records from the second truck's phone onto one device.</p></div><input type="file" id="rf" accept=".json,application/json" hidden>`;
   box.onclick=e=>{const b=e.target.closest(".rec");if(b)openRec(b.dataset.id)};
   $("#bk").onclick=async()=>{dl("spray-log-backup-"+iso(Date.now())+".json",JSON.stringify({app:"spraylog",jobs:await allJobs()}),"application/json")};
   $("#rs").onclick=()=>$("#rf").click();
@@ -335,33 +371,34 @@ const openRec=async id=>{
   go("records",true);const j=await get("job:"+id);if(!j)return recList();
   const t=totals(j),ps=products(j),mixes=j.setups.at(-1).mixes,ch=checks(j),miss=ch.filter(c=>!c[1]).length,roads={};
   for(const k in t.road){const r=t.road[k],n=j.roads[k]||"Road not named",o=roads[n]??={d:0,s:0,mix:{}};o.d+=r.driven;o.s+=r.sprayed;for(const m in r.mix)o.mix[m]=(o.mix[m]||0)+r.mix[m]}
-  const used=mixes.filter(m=>t.mix[m.id]);
+  const used=mixes.filter(m=>t.mix[m.id]||t.gal[m.id]);
   $("#recs").onclick=null;
   $("#recs").innerHTML=`<div class="row noprint" style="margin-bottom:16px"><button id="bck">All records</button><button class="go" id="prt">Print or save PDF</button></div>
-  <h1>Spray record, ${day(j.start)}</h1>${j.sim?'<p class="miss">Practice drive with simulated GPS. Not a real application record.</p>':""}
+  <h1>Spray record</h1><p><b>${day(j.start)}</b></p>${j.sim?'<p class="miss">Practice drive with simulated GPS. Not a real application record.</p>':""}
   <p>${esc(j.truck)} · ${esc(j.applicator||"No applicator")} · ${clock(j.start)} to ${clock(j.end)}</p>
-  <div class="big"><div><b>${fix(t.acres)}</b>acres sprayed</div><div><b>${fix(t.sprayed/MILE,1)}</b>miles sprayed</div><div><b>${fix((t.driven-t.sprayed)/MILE,1)}</b>miles driven, not sprayed</div></div>
+  <div class="card"><div class="big"><div><b>${fix(t.acres)}</b>acres sprayed</div><div><b>${fix(t.sprayed/MILE,1)}</b>miles sprayed</div><div><b>${fix((t.driven-t.sprayed)/MILE,1)}</b>miles driven, not sprayed</div></div></div>
   ${t.gaps?`<p class="miss">${t.gaps} GPS gap${t.gaps>1?"s":""}, about ${fix(t.gapM/MILE)} miles. Anything sprayed there is not in these totals.</p>`:""}
-  <div id="rmap"></div><p class="mute">${used.map(m=>`<span class="sw" style="--c:${color(mixes,m.id)}"></span>${esc(m.name)} &nbsp; `).join("")}White line: driven, not sprayed. Red dashes: GPS gap.</p>
-  <h2>Products</h2>${ps.length?`<div class="scroll"><table><thead><tr><th>Product</th><th>EPA reg. no.</th><th class="n">Acres</th><th class="n">Calculated</th><th>Console total</th><th class="n">Difference</th></tr></thead><tbody>${ps.map((p,i)=>{const a=j.actual[p.key];return`<tr><td>${esc(p.name)}<br><span class="mute">${esc(p.mix)}</span></td><td>${p.epa?esc(p.epa):'<span class="miss">Missing</span>'}</td><td class="n">${fix(p.acres)}</td><td class="n">${p.noRate?'<span class="miss">No rate</span>':fix(p.calc)+" "+esc(p.unit)}</td><td><input class="act" data-k="${i}" id="act-${i}" aria-label="Console total for ${esc(p.name)}" ${NUM} style="width:110px" value="${esc(a??"")}"> ${esc(p.unit)}</td><td class="n">${num(a)&&p.calc?fix((num(a)-p.calc)/p.calc*100,1)+"%":""}</td></tr>`}).join("")}</tbody></table></div><p class="mute">Calculated is rate × acres. It is not a flow measurement. Enter the sprayer console's total to record what was actually pumped.</p>`:`<p class="miss">No products were set up for this job. Add them in Setup, then use "Refresh products from Setup" below.</p>`}
-  <h2>Roads</h2><div class="scroll"><table><thead><tr><th>Road</th><th class="n">Miles driven</th><th class="n">Miles sprayed</th>${used.map(m=>`<th class="n">${esc(m.name)}, acres</th>`).join("")}</tr></thead><tbody>${Object.entries(roads).map(([n,r])=>`<tr><td>${esc(n)}</td><td class="n">${fix(r.d/MILE)}</td><td class="n">${fix(r.s/MILE)}</td>${used.map(m=>`<td class="n">${fix(r.mix[m.id]||0)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
-  <h2>Wind and temperature</h2>${j.cond.length?`<table><tbody>${j.cond.map(c=>`<tr><td>${clock(c.t)}</td><td>${fix(c.wind,0)} mph${c.dir==="Calm"?", calm":" from "+esc(c.dir)}</td><td>${fix(c.temp,0)} °F</td></tr>`).join("")}</tbody></table>`:'<p class="miss">None logged.</p>'}
-  ${j.loads.length?`<h2>Tank loads</h2><table><tbody>${j.loads.map(l=>`<tr><td>${clock(l.t)}</td><td>${esc(l.mix)}, ${fix(l.water,0)} gal water<br><span class="mute">${esc(l.items.map(x=>x.name+" "+x.amt+" "+x.unit).join(", ")+(l.note?" · "+l.note:""))}</span></td></tr>`).join("")}</tbody></table>`:""}
-  ${j.spots.length?`<h2>Handgun spots</h2><table><tbody>${j.spots.map(s=>`<tr><td>${clock(s.t)}</td><td>${esc(s.weed||"Weed not named")}, ${fix(s.sqft,0)} sq ft, ${esc(mixes.find(m=>m.id===s.mix)?.name)}<br><span class="mute">${s.lat.toFixed(5)}, ${s.lon.toFixed(5)}${s.note?" · "+esc(s.note):""}</span></td></tr>`).join("")}</tbody></table>`:""}
-  <h2>Idaho record check</h2><p class="${miss?"miss":"good"}">${miss?miss+" required item"+(miss>1?"s are":" is")+" missing.":"Every listed item has an entry."}</p><table><tbody>${ch.map(([a,b])=>`<tr><td>${a}</td><td>${b?esc(b):'<span class="miss">Missing</span>'}</td></tr>`).join("")}</tbody></table><p class="mute">Items from IDAPA 02.03.03.101.01, effective 7-1-24. Confirm the current rule with ISDA.</p>
-  <div class="row noprint" style="margin-top:12px"><button id="edt">Edit details</button><button id="ref">Refresh products from Setup</button></div>
-  <label>Notes<textarea id="nts" rows="3">${esc(j.notes)}</textarea></label>
-  <h2>Signature</h2><canvas id="sig"></canvas><button id="clr" class="noprint" style="margin-top:8px">Clear signature</button>
-  <div class="noprint"><h2>Download for GIS and office</h2><div class="row"><button id="shp">Shapefile (.zip)</button><button id="kml">KML</button><button id="csv">Spreadsheet (.csv)</button></div><p class="mute">The shapefile zip adds straight into ArcGIS as spray swaths, travel lines and handgun points.</p><button class="bad" id="rem">Delete record</button></div>`;
+  <div class="card"><div id="rmap"></div><p class="mute">${used.map(m=>`<span class="sw" style="--c:${color(mixes,m.id)}"></span>${esc(m.name)} &nbsp; `).join("")}White line: driven, not sprayed. Red dashes: GPS gap.</p></div>
+  ${used.some(m=>t.gal[m.id])?`<div class="card"><h2>Mixture sprayed</h2><table><thead><tr><th>Mix</th><th class="n">Gallons</th><th class="n">Average GPA</th><th class="n">Target GPA</th></tr></thead><tbody>${used.map(m=>{const g=t.gal[m.id]||0,av=t.flowAc[m.id]?g/t.flowAc[m.id]:0,tg=num(m.gpa);return`<tr><td>${esc(m.name)}</td><td class="n">${g?fix(g,1):"No GPM set"}</td><td class="n${av&&tg&&Math.abs(av-tg)/tg>.15?" miss":""}">${av?fix(av,1):""}</td><td class="n">${tg?fix(tg,1):""}</td></tr>`}).join("")}</tbody></table><p class="mute">Gallons are the GPM you entered × time each section was on. They are not measured.</p></div>`:""}
+  <div class="card"><h2>Products</h2>${ps.length?`<div class="scroll"><table><thead><tr><th>Product</th><th>EPA reg. no.</th><th class="n">Acres</th><th class="n">Calculated</th><th>Console total</th><th class="n">Difference</th></tr></thead><tbody>${ps.map((p,i)=>{const a=j.actual[p.key];return`<tr><td>${esc(p.name)}<br><span class="mute">${esc(p.mix)}${p.flow&&p.acres?`, <span class="${p.calc/p.acres>p.target*1.1?"miss":""}">${fix(p.calc/p.acres)} ${esc(p.unit)}/acre, target ${fix(p.target)}</span>`:""}</span></td><td>${p.epa?esc(p.epa):'<span class="miss">Missing</span>'}</td><td class="n">${fix(p.acres)}</td><td class="n">${p.noRate?'<span class="miss">No rate</span>':fix(p.calc)+" "+esc(p.unit)}</td><td><input class="act" data-k="${i}" id="act-${i}" aria-label="Console total for ${esc(p.name)}" ${NUM} style="width:110px" value="${esc(a??"")}"> ${esc(p.unit)}</td><td class="n">${num(a)&&p.calc?fix((num(a)-p.calc)/p.calc*100,1)+"%":""}</td></tr>`}).join("")}</tbody></table></div><p class="mute">For a tank mix with GPM set, calculated is gallons sprayed × product per gallon. Otherwise it is rate × acres. Neither is a flow measurement. Enter the sprayer console's total to record what was actually pumped.</p>`:`<p class="miss">No products were set up for this job. Add them in Setup, then use "Refresh mixes and GPM from Setup" below.</p>`}</div>
+  <div class="card"><h2>Roads</h2><div class="scroll"><table><thead><tr><th>Road</th><th class="n">Miles driven</th><th class="n">Miles sprayed</th>${used.map(m=>`<th class="n">${esc(m.name)}, acres</th>`).join("")}</tr></thead><tbody>${Object.entries(roads).map(([n,r])=>`<tr><td>${esc(n)}</td><td class="n">${fix(r.d/MILE)}</td><td class="n">${fix(r.s/MILE)}</td>${used.map(m=>`<td class="n">${fix(r.mix[m.id]||0)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></div>
+  <div class="card"><h2>Wind and temperature</h2>${j.cond.length?`<table><tbody>${j.cond.map(c=>`<tr><td>${clock(c.t)}</td><td>${fix(c.wind,0)} mph${c.dir==="Calm"?", calm":" from "+esc(c.dir)}</td><td>${fix(c.temp,0)} °F</td></tr>`).join("")}</tbody></table>`:'<p class="miss">None logged.</p>'}</div>
+  ${j.loads.length?`<div class="card"><h2>Tank loads</h2><table><tbody>${j.loads.map(l=>`<tr><td>${clock(l.t)}</td><td>${esc(l.mix)}, ${fix(l.water,0)} gal ${l.tank?"mixture":"water"}<br><span class="mute">${esc(l.items.map(x=>x.name+" "+x.amt+" "+x.unit).join(", ")+(l.note?" · "+l.note:""))}</span></td></tr>`).join("")}</tbody></table></div>`:""}
+  ${j.spots.length?`<div class="card"><h2>Handgun spots</h2><table><tbody>${j.spots.map(s=>`<tr><td>${clock(s.t)}</td><td>${esc(s.weed||"Weed not named")}, ${fix(s.sqft,0)} sq ft, ${esc(mixes.find(m=>m.id===s.mix)?.name)}<br><span class="mute">${s.lat.toFixed(5)}, ${s.lon.toFixed(5)}${s.note?" · "+esc(s.note):""}</span></td></tr>`).join("")}</tbody></table></div>`:""}
+  <div class="card"><h2>Idaho record check</h2><p class="${miss?"miss":"good"}">${miss?miss+" required item"+(miss>1?"s are":" is")+" missing.":"Every listed item has an entry."}</p><table><tbody>${ch.map(([a,b])=>`<tr><td>${a}</td><td>${b?esc(b):'<span class="miss">Missing</span>'}</td></tr>`).join("")}</tbody></table><p class="mute">Items from IDAPA 02.03.03.101.01, effective 7-1-24. Confirm the current rule with ISDA.</p>
+  <div class="row noprint" style="margin-top:12px"><button id="edt">Edit details</button><button id="ref">Refresh mixes and GPM from Setup</button></div></div>
+  <div class="card"><label style="margin-top:0">Notes<textarea id="nts" rows="3">${esc(j.notes)}</textarea></label>
+  <h2 style="margin-top:16px">Signature</h2><canvas id="sig"></canvas><button id="clr" class="noprint" style="margin-top:8px">Clear signature</button></div>
+  <div class="noprint card"><h2>Download for GIS and office</h2><div class="row"><button id="shp">Shapefile (.zip)</button><button id="kml">KML</button><button id="csv">Spreadsheet (.csv)</button></div><p class="mute">The shapefile zip adds straight into ArcGIS as spray swaths, travel lines and handgun points.</p></div><button class="bad noprint" id="rem">Delete record</button>`;
   const keep=()=>put("job:"+j.id,j), sent=()=>{j.out=true;keep()}, name="spray-"+(j.sim?"PRACTICE-":"")+iso(j.start)+"-"+j.truck.replace(/\W+/g,"-")+"-"+j.id.slice(-4);
   rmap?.remove();rmap=makeMap("rmap");const g=L.featureGroup().addTo(rmap);runs(j.pts).forEach(r=>drawRun(r,j.setups,g));j.spots.forEach(s=>drawSpot(s,j,g));if(g.getLayers().length)rmap.fitBounds(g.getBounds().pad(.08),{animate:false,maxZoom:18});
   $("#bck").onclick=recList;$("#prt").onclick=()=>{sent();print()};
   $$(".act").forEach(e=>e.onchange=async()=>{const k=ps[e.dataset.k].key;if(e.value==="")delete j.actual[k];else j.actual[k]=num(e.value);await keep();const y=$("#records").scrollTop;await openRec(id);$("#records").scrollTop=y});
   $("#nts").onchange=e=>{j.notes=e.target.value;keep()};
-  $("#edt").onclick=async()=>{const r=await ask(`<h2 style="margin-top:0">Record details</h2>${inp("Applicator","applicator",j.applicator)}${inp("License number","license",j.license)}${inp("Supervising applicator","supervisor",j.supervisor)}${inp("Applied for","customer",j.customer)}${inp("Address","address",j.address)}${inp("Property treated","property",j.property)}${inp("Worker protection exchange","wps",j.wps)}`);if(r){Object.assign(j,r);await keep();openRec(id)}};
-  $("#ref").onclick=async()=>{if(!await ask(`<h2 style="margin-top:0">Refresh products?</h2><p>This record's product names, EPA numbers and rates are replaced with what is in Setup now. Its amounts are recalculated.</p>`,"Refresh"))return;for(const s of j.setups)s.mixes=s.mixes.map(m=>structuredClone(cfg.mixes.find(x=>x.id===m.id)||m));await keep();openRec(id)};
+  $("#edt").onclick=async()=>{const r=await ask(`<h2>Record details</h2>${inp("Applicator","applicator",j.applicator)}${inp("License number","license",j.license)}${inp("Supervising applicator","supervisor",j.supervisor)}${inp("Applied for","customer",j.customer)}${inp("Address","address",j.address)}${inp("Property treated","property",j.property)}${inp("Worker protection exchange","wps",j.wps)}`);if(r){Object.assign(j,r);await keep();openRec(id)}};
+  $("#ref").onclick=async()=>{if(!await ask(`<h2>Refresh mixes and GPM?</h2><p>This record's products, EPA numbers, rates, target GPA and section GPM are replaced with what is in Setup now. Its amounts are recalculated.</p>`,"Refresh"))return;for(const s of j.setups){if(s.sections.length===cfg.sections.length)s.sections.forEach((x,i)=>{if(x.mix===cfg.sections[i].mix)x.gpm=cfg.sections[i].gpm});s.mixes=s.mixes.map(m=>structuredClone(cfg.mixes.find(x=>x.id===m.id)||m))}await keep();openRec(id)};
   $("#shp").onclick=()=>{dl(name+".zip",shapeZip(j,name),"application/zip");sent()};$("#kml").onclick=()=>{dl(name+".kml",kml(j,name),"application/vnd.google-earth.kml+xml");sent()};$("#csv").onclick=()=>{dl(name+".csv",csv(j),"text/csv");sent()};
-  $("#rem").onclick=async()=>{if(await ask(`<h2 style="margin-top:0">Delete this record?</h2><p>It cannot be recovered unless you downloaded it. Idaho requires application records to be kept two years.</p>`,"Delete")){await del("job:"+j.id);recList()}};
+  $("#rem").onclick=async()=>{if(await ask(`<h2>Delete this record?</h2><p>It cannot be recovered unless you downloaded it. Idaho requires application records to be kept two years.</p>`,"Delete")){await del("job:"+j.id);recList()}};
   const cv=$("#sig"),cx=cv.getContext("2d");cv.width=cv.clientWidth*2;cv.height=260;cx.lineWidth=5;cx.lineCap="round";cx.strokeStyle="#1c2427";if(j.sig){const i=new Image;i.onload=()=>cx.drawImage(i,0,0,cv.width,i.height*cv.width/i.width);i.src=j.sig}
   let pen=false;const xy=e=>{const b=cv.getBoundingClientRect();return[(e.clientX-b.left)*cv.width/b.width,(e.clientY-b.top)*cv.height/b.height]};
   cv.onpointerdown=e=>{pen=true;cv.setPointerCapture(e.pointerId);cx.beginPath();cx.moveTo(...xy(e))};cv.onpointermove=e=>{if(pen){cx.lineTo(...xy(e));cx.stroke()}};cv.onpointerup=cv.onpointercancel=()=>{if(pen){pen=false;j.sig=cv.toDataURL();keep()}};
@@ -372,9 +409,9 @@ const openRec=async id=>{
 const dl=(name,data,type)=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)};
 const features=j=>{
   const poly=[],line=[],base={DATE:iso(j.start),TRUCK:j.truck,APPLICATOR:j.applicator,LICENSE:j.license,PRACTICE:j.sim?"YES":"NO"};
-  for(const r of runs(j.pts)){let d=0;for(let i=1;i<r.p.length;i++)d+=dist(r.p[i-1],r.p[i]);const set=j.setups[r.setup],a={...base,START:clock(r.p[0][2]),END:clock(r.p.at(-1)[2]),ROAD:j.roads[r.road]||""};
+  for(const r of runs(j.pts)){let d=0;if(still(r.p))continue;for(let i=1;i<r.p.length;i++)d+=dist(r.p[i-1],r.p[i]);const set=j.setups[r.setup],a={...base,START:clock(r.p[0][2]),END:clock(r.p.at(-1)[2]),ROAD:j.roads[r.road]||""};
     line.push({a:{...a,STATUS:r.mask<0?"GPS gap":r.mask?"Sprayed":"Driven only",MILES:+(d/MILE).toFixed(5)},c:r.p.map(q=>[q[1],q[0]])});
-    if(r.mask>0)set.sections.forEach((s,k)=>{if(!(r.mask>>k&1))return;const m=set.mixes.find(x=>x.id===s.mix),c=swath(r.p,s,set.back).map(q=>[q[1],q[0]]);c.push(c[0]);poly.push({a:{...a,SECTION:k+1,MIX:m?.name||"",PRODUCTS:(m?.products||[]).filter(p=>p.name).map(p=>`${p.name} ${p.rate} ${p.unit}/ac`).join("; "),EPA:(m?.products||[]).map(p=>p.epa).filter(Boolean).join("; "),ACRES:+(s.w*FT*d/ACRE).toFixed(6)},c,color:color(set.mixes,s.mix)})})}
+    if(r.mask>0)set.sections.forEach((s,k)=>{if(!(r.mask>>k&1))return;const m=set.mixes.find(x=>x.id===s.mix),c=swath(r.p,s,set.back).map(q=>[q[1],q[0]]);c.push(c[0]);poly.push({a:{...a,SECTION:k+1,MIX:m?.name||"",PRODUCTS:(m?.products||[]).filter(p=>p.name).map(p=>`${p.name} ${p.rate} ${p.unit}/ac`).join("; "),EPA:(m?.products||[]).map(p=>p.epa).filter(Boolean).join("; "),ACRES:+(s.w*FT*d/ACRE).toFixed(6),GPM:num(s.gpm),GALLONS:+(num(s.gpm)*Math.max(0,r.p.at(-1)[2]-r.p[0][2])/6e4).toFixed(4)},c,color:color(set.mixes,s.mix)})})}
   const point=j.spots.map(s=>({a:{...base,TIME:clock(s.t),MIX:j.setups[s.setup].mixes.find(m=>m.id===s.mix)?.name||"",WEED:s.weed,SQFT:s.sqft,NOTE:s.note},c:[s.lon,s.lat]}));
   return{poly,line,point};
 };
@@ -386,8 +423,9 @@ const csv=j=>{
   // A leading = + - @ in typed text would run as a formula in Excel, so it gets a quote mark.
   const q=v=>{let s=String(v??"");if(typeof v==="string"&&/^[=+\-@]/.test(s))s="'"+s;return/[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s},t=totals(j),c=j.cond,p0=j.pts[0]||["",""];
   const base=[iso(j.start),clock(j.start),clock(j.end),j.truck,j.applicator,j.license,j.supervisor,j.customer,j.address,j.property,[...new Set(j.roads)].filter(Boolean).join("; "),p0[0],p0[1],+(t.driven/MILE).toFixed(2),+(t.sprayed/MILE).toFixed(2),+(t.gapM/MILE).toFixed(2),c.map(x=>x.wind).join("; "),c.map(x=>x.dir).join("; "),c.map(x=>x.temp).join("; ")];
-  const ps=products(j),rows=(ps.length?ps:[{key:"",calc:"",acres:t.acres}]).map(p=>{const a=j.actual[p.key];return[...base,p.mix,p.name,p.epa,+p.acres.toFixed(3),p.calc===""||p.noRate?"":+p.calc.toFixed(2),a??"",p.unit,a!=null?"Console":p.name&&!p.noRate?"Calculated":"",j.sim?"YES":"NO",j.notes]});
-  return"\ufeff"+[["Date","Start","End","Truck","Applicator","License","Supervisor","Applied for","Address","Property","Roads","Start lat","Start lon","Miles driven","Miles sprayed","GPS gap miles","Wind mph","Wind from","Temp F","Mix","Product","EPA reg no","Acres","Calculated amount","Console amount","Unit","Amount to report","Practice","Notes"],...rows].map(r=>r.map(q).join(",")).join("\r\n");
+  const ms=j.setups.at(-1).mixes,mid=n=>ms.find(m=>m.name===n)?.id,gal=n=>{const g=t.gal[mid(n)];return g?+g.toFixed(1):""},gpa=n=>{const k=mid(n);return t.flowAc[k]?+(t.gal[k]/t.flowAc[k]).toFixed(1):""};
+  const ps=products(j),rows=(ps.length?ps:[{key:"",calc:"",acres:t.acres,mix:""}]).map(p=>{const a=j.actual[p.key];return[...base,p.mix,p.name,p.epa,+p.acres.toFixed(3),p.calc===""||p.noRate?"":+p.calc.toFixed(2),a??"",p.unit,a!=null?"Console":p.name&&!p.noRate?"Calculated":"",j.sim?"YES":"NO",j.notes,gal(p.mix),gpa(p.mix)]});
+  return"\ufeff"+[["Date","Start","End","Truck","Applicator","License","Supervisor","Applied for","Address","Property","Roads","Start lat","Start lon","Miles driven","Miles sprayed","GPS gap miles","Wind mph","Wind from","Temp F","Mix","Product","EPA reg no","Acres","Calculated amount","Console amount","Unit","Amount to report","Practice","Notes","Mixture gallons","Average GPA"],...rows].map(r=>r.map(q).join(",")).join("\r\n");
 };
 const PRJ='GEOGCS["GCS_WGS_1984",DATUM["D_WGS_1984",SPHEROID["WGS_1984",6378137.0,298.257223563]],PRIMEM["Greenwich",0.0],UNIT["Degree",0.0174532925199433]]';
 const utf=s=>new TextEncoder().encode(s);
@@ -417,36 +455,68 @@ const zip=files=>{
 const shapeZip=(j,name)=>{const f=features(j),fs=[];for(const[k,t,l]of[["swaths",5,f.poly],["travel",3,f.line],["handgun",1,f.point]])if(l.length){const s=shape(t,l),n=name+"-"+k;fs.push([n+".shp",s.shp],[n+".shx",s.shx],[n+".dbf",s.dbf],[n+".prj",utf(PRJ)],[n+".cpg",utf("UTF-8")])}return zip(fs)};
 
 /* ---------- setup screen ---------- */
-const setView=()=>{
-  const w=cfg.sections.reduce((n,s)=>n+num(s.w),0);
-  $("#set").innerHTML=`<h1>Setup</h1><p class="mute">Changes save as you type. During a job they apply from that point on.</p>
-  <h2>Truck and applicator</h2><div class="g2">${[["Truck","truck"],["Applicator","applicator"],["License number","license"],["Supervising applicator","supervisor"],["Applied for","customer"],["Address","address"],["Property treated","property"],["Worker protection exchange","wps"]].map(([l,k])=>`<label>${l}<input id="s-${k}" data-c="${k}" value="${esc(cfg[k])}"></label>`).join("")}</div>
-  <h2>Boom sections</h2>${cfg.measured?"":'<p class="miss">These positions and widths are placeholders. Measure your truck and correct them, or acres will be wrong.</p>'}
-  <p class="mute">Starts at: feet right of the phone to the near edge of the spray. Use a minus number for the left side.</p>
-  <div class="scroll"><table><thead><tr><th>No.</th><th>Starts at, ft</th><th>Width, ft</th><th>Mix</th></tr></thead><tbody>${cfg.sections.map((s,i)=>`<tr><td>${i+1}</td><td><input id="b-${i}-start" data-b="${i}" data-k="start" ${NUM} value="${esc(s.start)}"></td><td><input id="b-${i}-w" data-b="${i}" data-k="w" ${NUM} min="0" value="${esc(s.w)}"></td><td><select id="b-${i}-mix" data-b="${i}" data-k="mix" style="min-width:130px">${cfg.mixes.map(m=>`<option value="${esc(m.id)}"${m.id===s.mix?" selected":""}>${esc(m.name)}</option>`).join("")}</select></td></tr>`).join("")}</tbody></table></div>
-  <p>Total width <b id="tw">${fix(w,1)}</b> ft</p><div class="row"><button id="addS">Add section</button><button id="delS">Remove last</button>${cfg.measured?"":'<button class="go" id="okS">I measured these</button>'}</div>
-  <label>Spray heads are this many feet behind the phone<input id="s-back" data-c="back" ${NUM} value="${esc(cfg.back)}"></label>
-  <h2>Mixes and rates</h2><p class="mute">Copy the product name, EPA number and rate from your label.</p>
-  ${cfg.mixes.map((m,i)=>`<div class="mix" style="--c:${color(cfg.mixes,m.id)}"><div class="g2"><label>Mix name<input id="m-${i}-name" data-m="${i}" data-k="name" value="${esc(m.name)}"></label><label>Target weeds<input id="m-${i}-weeds" data-m="${i}" data-k="weeds" value="${esc(m.weeds)}"></label></div><div class="scroll">${m.products.map((p,k)=>`<div class="prod"><label>Product<input id="p-${i}-${k}-name" data-m="${i}" data-p="${k}" data-k="name" value="${esc(p.name)}"></label><label>EPA reg. no.<input id="p-${i}-${k}-epa" data-m="${i}" data-p="${k}" data-k="epa" value="${esc(p.epa)}"></label><label>Rate<input id="p-${i}-${k}-rate" data-m="${i}" data-p="${k}" data-k="rate" ${NUM} min="0" value="${esc(p.rate)}"></label><label>Per acre<select id="p-${i}-${k}-unit" data-m="${i}" data-p="${k}" data-k="unit">${UNITS.map(u=>`<option${u===p.unit?" selected":""}>${u}</option>`).join("")}</select></label><button class="bad" data-dp="${i},${k}" aria-label="Remove product">×</button></div>`).join("")}</div><div class="row"><button data-ap="${i}">Add product</button>${cfg.mixes.length>1&&!maskOf(m.id)?`<button class="bad" data-dm="${i}">Remove mix</button>`:""}</div></div>`).join("")}
-  <button id="addM" style="margin-top:16px" ${cfg.mixes.length>=COLORS.length?"disabled":""}>Add mix</button>
-  <h2>Map layers</h2><p class="mute">Add KML or GeoJSON from county GIS: no-spray agreements, weed inventory, parcels. The Drive screen warns within 100 ft of a no-spray layer.</p>
+let tab="boom", pick=0, fill={};
+const stepper=(l,id,k,v,by,extra="")=>`<div><label for="${id}" style="margin-bottom:0">${l}</label><div class="step"><button data-step="${id}" data-by="-${by}" aria-label="Less">−</button><input id="${id}" data-b="${pick}" data-k="${k}" ${NUM} value="${esc(v)}" ${extra}><button data-step="${id}" data-by="${by}" aria-label="More">+</button></div></div>`;
+const rig=()=>{ // back view of the truck; every section drawn to scale from its start and width
+  const S=cfg.sections,lo=Math.min(-5,...S.map(s=>num(s.start)))-1,hi=Math.max(5,...S.map(s=>num(s.start)+num(s.w)))+1,W=360,x=f=>(f-lo)/(hi-lo)*W,k=W/(hi-lo),c=x(0),h=Math.min(7*k,70);
+  return`<svg id="rig" viewBox="0 0 360 170" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Boom layout, seen from behind the truck">
+  <rect x="${c-4*k}" y="${100-h}" width="${8*k}" height="${h}" rx="6" fill="#0f4630"/><rect x="${c-2.8*k}" y="${106-h}" width="${5.6*k}" height="${h*.36}" rx="3" fill="#c5dacf"/><rect x="${c-3.7*k}" y="98" width="${1.4*k}" height="16" rx="3" fill="#16231d"/><rect x="${c+2.3*k}" y="98" width="${1.4*k}" height="16" rx="3" fill="#16231d"/>
+  <path d="M0 114.5H360" stroke="#8b9a92"/>${S.map((s,i)=>{const a=x(num(s.start)),w=Math.max(4,num(s.w)*k);return`<g data-pick="${i}"><rect x="${a}" y="60" width="${w}" height="92" fill="transparent"/><path d="M${c} 80 L${a} 118 H${a+w}Z" fill="${color(cfg.mixes,s.mix)}" opacity="${i===pick?.55:.13}"/><rect x="${a+.75}" y="118" width="${w-1.5}" height="26" rx="4" fill="${color(cfg.mixes,s.mix)}" stroke="#16231d" stroke-width="${i===pick?2.5:0}"/><text x="${a+w/2}" y="136" text-anchor="middle" font-size="14" font-weight="700" fill="#16231d">${i+1}</text></g>`}).join("")}
+  <text x="4" y="164" font-size="12" fill="#55635c">Left</text><text x="356" y="164" text-anchor="end" font-size="12" fill="#55635c">Right</text></svg>`};
+const secNote=()=>{const s=cfg.sections[pick],m=cfg.mixes.find(x=>x.id===s.mix),v=num(cfg.speed),t=num(m?.gpa),g=gpaAt(num(s.gpm),v,num(s.w));
+  if(!num(s.gpm)||!v)return'<p class="note">Enter GPM and working speed to see gallons per acre.</p>';
+  const off=t&&Math.abs(g-t)/t>.1;return`<p class="note ${off?"w":""}">At ${fix(v,1)} mph this section puts down <b>${fix(g,1)} gallons per acre</b>${t?`. ${esc(m.name)} target is ${fix(t,1)}${off?`, which needs ${fix(t*v*num(s.w)/495)} GPM`:""}`:""}.</p>`};
+const overlap=()=>{const o=[...cfg.sections.entries()].sort((a,b)=>num(a[1].start)-num(b[1].start)),bad=[];for(let i=1;i<o.length;i++)if(num(o[i][1].start)<num(o[i-1][1].start)+num(o[i-1][1].w)-.01)bad.push(`${o[i-1][0]+1} and ${o[i][0]+1}`);return bad.length?`<p class="note w">Sections ${bad.join("; ")} overlap, so that strip is counted twice.</p>`:""};
+const boomTab=()=>{const s=cfg.sections[pick=Math.min(pick,cfg.sections.length-1)],sum=k=>cfg.sections.reduce((n,x)=>n+num(x[k]),0);return`
+  ${cfg.measured?"":'<p class="note w">These widths and positions are placeholders. Measure your spray pattern and correct them, or acres will be wrong.</p>'}
+  <div class="card"><h2>Section ${pick+1}</h2>${rig()}<p class="mute">Tap a section to adjust it. View is from behind the truck.</p>
+  <div class="g2" style="gap:12px">${stepper("Width, feet","b-w","w",s.w,.5,'min="0"')}${stepper("Flow, GPM","b-gpm","gpm",s.gpm,.1,'min="0"')}${stepper("Starts at, feet","b-start","start",s.start,.5)}<div><label for="b-mix" style="margin-bottom:4px">Mix</label><select id="b-mix" data-b="${pick}" data-k="mix">${cfg.mixes.map(m=>`<option value="${esc(m.id)}"${m.id===s.mix?" selected":""}>${esc(m.name)}</option>`).join("")}</select></div></div>
+  <p class="mute">Starts at: feet right of the phone. Use a minus number for the left side.</p>${secNote()}${overlap()}
+  <label style="display:flex;gap:10px;align-items:center;font-size:16px;color:var(--ink)"><input type="checkbox" id="s-chain" ${cfg.chain?"checked":""} style="width:24px;min-height:24px;height:24px;margin:0;flex:none;accent-color:var(--brand)">Slide the outer sections over when I change a width</label></div>
+  <div class="card"><h2>Flow for every section</h2><div class="g2"><label>Working speed, mph<input id="s-speed" data-c="speed" ${NUM} min="0" value="${esc(cfg.speed)}"></label><label>Spray heads behind phone, feet<input id="s-back" data-c="back" ${NUM} value="${esc(cfg.back)}"></label></div><button class="go" id="calcG" style="width:100%">Calculate GPM from target GPA</button><p class="mute">GPM = GPA × mph × width in feet ÷ 495. This app cannot set or read the sprayer. Check each section with a catch test and enter what you measure.</p></div>
+  <div class="card"><h2>All sections</h2><table id="sectab"><thead><tr><th>No.</th><th>Mix</th><th class="n">Width</th><th class="n">GPM</th></tr></thead><tbody>${cfg.sections.map((x,i)=>`<tr data-pick="${i}" class="${i===pick?"sel":""}"><td>${i+1}</td><td><span class="sw" style="--c:${color(cfg.mixes,x.mix)}"></span>${esc(cfg.mixes.find(m=>m.id===x.mix)?.name)}</td><td class="n">${fix(num(x.w),1)} ft</td><td class="n">${num(x.gpm)?fix(num(x.gpm)):'<span class="miss">Not set</span>'}</td></tr>`).join("")}<tr><td></td><td><b>Total</b></td><td class="n"><b id="tw">${fix(sum("w"),1)} ft</b></td><td class="n"><b>${fix(sum("gpm"))}</b></td></tr></tbody></table><div class="row" style="margin-top:12px"><button id="addS">Add section</button><button id="delS">Remove last</button>${cfg.measured?"":'<button class="go" id="okS">I measured these</button>'}</div></div>`};
+const mixTab=()=>cfg.mixes.map((m,i)=>{const tank=m.method==="tank",gal=num(fill[m.id]??m.tank),b=batch(m,gal);return`<div class="card"><div class="mixhead"><span class="sw" style="--c:${color(cfg.mixes,m.id)}"></span><h2 style="margin:0">${esc(m.name)}</h2></div>
+  <div class="g2"><label>Mix name<input id="m-${i}-name" data-m="${i}" data-k="name" value="${esc(m.name)}"></label><label>Target weeds<input id="m-${i}-weeds" data-m="${i}" data-k="weeds" value="${esc(m.weeds)}"></label></div>
+  <label>How the product goes in<select id="m-${i}-method" data-m="${i}" data-k="method"><option value="tank"${tank?" selected":""}>Mixed in the tank</option><option value="inject"${tank?"":" selected"}>Injected by the console pumps</option></select></label>
+  <div class="g2"><label>Tank size, gallons<input id="m-${i}-tank" data-m="${i}" data-k="tank" ${NUM} min="0" value="${esc(m.tank)}"></label><label>Target gallons per acre<input id="m-${i}-gpa" data-m="${i}" data-k="gpa" ${NUM} min="0" value="${esc(m.gpa)}"></label></div>
+  <h3 style="margin:12px 0 6px">Products</h3>${m.products.length?"":'<p class="mute">Copy the name, EPA number and rate from each label.</p>'}
+  ${m.products.map((p,k)=>`<div class="prod"><label>Product<input id="p-${i}-${k}-name" data-m="${i}" data-p="${k}" data-k="name" value="${esc(p.name)}"></label><label>EPA reg. no.<input id="p-${i}-${k}-epa" data-m="${i}" data-p="${k}" data-k="epa" value="${esc(p.epa)}"></label><label>Rate<input id="p-${i}-${k}-rate" data-m="${i}" data-p="${k}" data-k="rate" ${NUM} min="0" value="${esc(p.rate)}"></label><label>Per acre<select id="p-${i}-${k}-unit" data-m="${i}" data-p="${k}" data-k="unit">${UNITS.map(u=>`<option${u===p.unit?" selected":""}>${u}</option>`).join("")}</select></label><button class="bad" data-dp="${i},${k}" aria-label="Remove product">×</button></div>`).join("")}
+  <div class="row"><button data-ap="${i}">Add product</button>${cfg.mixes.length>1&&!maskOf(m.id)?`<button class="bad" data-dm="${i}">Remove mix</button>`:""}</div>
+  ${tank?`<div class="note" style="margin-top:14px"><h3>What to put in the tank</h3><label>Gallons you are mixing<input id="x-${i}" data-fill="${esc(m.id)}" ${NUM} min="0" value="${esc(fill[m.id]??m.tank)}"></label>${gal&&num(m.gpa)&&b.length?`<table class="batch"><tbody>${b.map(p=>`<tr><td>${esc(p.name)}</td><td class="n">${p.need==null?'<span class="miss">No rate</span>':`<b>${amt(p.need,p.unit)}</b>`}</td></tr>`).join("")}<tr><td>Water</td><td class="n">Fill to ${fix(gal,0)} gal total</td></tr></tbody></table><p class="mute">Covers ${fix(gal/num(m.gpa),1)} acres at ${fix(num(m.gpa),1)} gallons per acre. The label's rate and mixing order come first.</p>`:'<p class="mute">Enter tank size, target gallons per acre and a product to see the amounts.</p>'}</div>`:'<p class="note">The console meters each product by the acre, so nothing but water goes in the tank. Product use is counted as rate × acres.</p>'}</div>`}).join("")+`<button id="addM" ${cfg.mixes.length>=COLORS.length?"disabled":""}>Add another mix</button>`;
+const crewTab=()=>`<div class="card"><h2>Truck and applicator</h2><div class="g2">${[["Truck","truck"],["Applicator","applicator"],["License number","license"],["Supervising applicator","supervisor"],["Applied for","customer"],["Address","address"],["Property treated","property"],["Worker protection exchange","wps"]].map(([l,k])=>`<label>${l}<input id="s-${k}" data-c="${k}" value="${esc(cfg[k])}"></label>`).join("")}</div></div>`;
+const layTab=()=>`<div class="card"><h2>Map layers</h2><p class="mute">Add KML or GeoJSON from county GIS: no-spray agreements, weed inventory, parcels. The Drive screen warns within 100 ft of a no-spray layer.</p>
   ${cfg.layers.map((l,i)=>`<div class="row" style="padding:6px 0"><span style="flex:1">${esc(l.name)} <span class="mute">${l.data.features.length} shapes${l.stop?", no-spray":""}</span></span><button class="bad" data-dl="${i}" style="flex:none">Remove</button></div>`).join("")}
-  <div class="row"><button data-imp="1">Add no-spray layer</button><button data-imp="0">Add other layer</button></div><input type="file" id="lf" accept=".kml,.json,.geojson" hidden>`;
-};
-const saveCfg=async()=>{await put("cfg",cfg);if(job){const s=snap();if(JSON.stringify(s)!==JSON.stringify(job.setups.at(-1))){job.setups.push(s);on&=(1<<s.sections.length)-1;push();save(true)}}boom()};
-$("#set").addEventListener("change",e=>{const d=e.target.dataset,v=e.target.value,n=e.target.type==="number"?num(v):v.trim();
-  if(d.c)cfg[d.c]=n;else if(d.b){cfg.sections[d.b][d.k]=n;$("#tw").textContent=fix(cfg.sections.reduce((a,s)=>a+num(s.w),0),1)}else if(d.p)cfg.mixes[d.m].products[d.p][d.k]=n;else if(d.m)cfg.mixes[d.m][d.k]=n;else return;saveCfg()});
+  <div class="row"><button data-imp="1">Add no-spray layer</button><button data-imp="0">Add other layer</button></div><input type="file" id="lf" accept=".kml,.json,.geojson" hidden></div>`;
+const TABS={boom:["Boom",boomTab],mix:["Tank mix",mixTab],crew:["Truck",crewTab],map:["Map",layTab]};
+const setView=()=>{const y=$("#setup").scrollTop,f=document.activeElement?.id;
+  $("#set").innerHTML=`<h1>Setup</h1><p class="mute">Saves as you go. During a job, changes apply from that point on.</p><div class="seg" role="tablist">${Object.entries(TABS).map(([k,[n]])=>`<button role="tab" data-tab="${k}" aria-selected="${k===tab}">${n}</button>`).join("")}</div>`+TABS[tab][1]();
+  $("#setup").scrollTop=y;if(f)document.getElementById(f)?.focus({preventScroll:true})};
+const saveCfg=async()=>{await put("cfg",cfg);if(job){const s=snap();if(JSON.stringify(s)!==JSON.stringify(job.setups.at(-1))){job.setups.push(s);on&=(1<<s.sections.length)-1;push(Math.max(now(),last?.t||0));save(true)}}boom()};
+const setWidth=(i,w)=>{ // keep neighbours touching: everything further out moves by the change
+  const s=cfg.sections[i],d=w-num(s.w),a=num(s.start),e=a+num(s.w),q=v=>+v.toFixed(3);s.w=w;if(!cfg.chain||!d)return;
+  if(e<=0){s.start=q(a-d);cfg.sections.forEach((x,k)=>{if(k!==i&&num(x.start)+num(x.w)<=a+.01)x.start=q(num(x.start)-d)})}
+  else cfg.sections.forEach((x,k)=>{if(k!==i&&num(x.start)>=e-.01)x.start=q(num(x.start)+d)})};
+/* Redraw after the tap that caused the change has landed, so moving to the next field still works. */
+let redraw;const later=()=>{clearTimeout(redraw);redraw=setTimeout(setView,350)};
+$("#set").addEventListener("change",e=>{const d=e.target.dataset,v=e.target.value,n=e.target.type==="number"?(v===""?"":num(v)):v.trim();
+  if(e.target.id==="s-chain")cfg.chain=e.target.checked;else if(d.fill){fill[d.fill]=n;return later()}
+  else if(d.c)cfg[d.c]=n;else if(d.b)d.k==="w"?setWidth(+d.b,num(n)):cfg.sections[d.b][d.k]=n;else if(d.p)cfg.mixes[d.m].products[d.p][d.k]=n;else if(d.m){cfg.mixes[d.m][d.k]=n;if(d.k==="tank")delete fill[cfg.mixes[d.m].id]}else return;saveCfg();later()});
 let layerStop=false;
-$("#set").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+$("#set").addEventListener("click",e=>{const g=e.target.closest("[data-pick]");if(g){pick=+g.dataset.pick;return setView()}
+  const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+  if(d.tab){tab=d.tab;setView();$("#setup").scrollTop=0;return}
+  if(d.step){const f=document.getElementById(d.step),v=Math.round((num(f.value)+num(d.by))*100)/100,k=f.dataset.k,x=k==="start"?v:Math.max(0,v);k==="w"?setWidth(pick,x):cfg.sections[pick][k]=x;saveCfg();return setView()}
   if(d.imp){layerStop=d.imp==="1";$("#lf").click();return}
   if(d.ap)cfg.mixes[d.ap].products.push({name:"",epa:"",rate:"",unit:"fl oz"});
   else if(d.dp){const[i,k]=d.dp.split(",");cfg.mixes[i].products.splice(k,1)}
   else if(d.dm)cfg.mixes.splice(d.dm,1);
   else if(d.dl){cfg.layers.splice(d.dl,1);drawLayers()}
-  else if(b.id==="addS"){if(cfg.sections.length>=9)return say("Nine sections is the limit","That matches the console's nine boom sections.");const z=cfg.sections.at(-1);cfg.sections.push({start:num(z.start)+num(z.w),w:2,mix:z.mix})}
+  else if(b.id==="calcG"){const v=num(cfg.speed),miss=cfg.mixes.filter(m=>maskOf(m.id)&&!num(m.gpa)).map(m=>m.name);if(!v||miss.length)return say("More numbers needed",[!v&&"Enter your working speed.",miss.length&&"Enter target gallons per acre under Tank mix for "+miss.join(" and ")+"."].filter(Boolean).join(" "));
+    for(const s of cfg.sections)s.gpm=+(num(cfg.mixes.find(m=>m.id===s.mix).gpa)*v*num(s.w)/495).toFixed(2)}
+  else if(b.id==="addS"){if(cfg.sections.length>=9)return say("Nine sections is the limit","That matches the console's nine boom sections.");const z=cfg.sections.at(-1);cfg.sections.push({start:num(z.start)+num(z.w),w:2,mix:z.mix,gpm:""});pick=cfg.sections.length-1}
   else if(b.id==="delS"){if(cfg.sections.length>1)cfg.sections.pop()}
   else if(b.id==="okS")cfg.measured=true;
-  else if(b.id==="addM")cfg.mixes.push({id:uid(),name:"New mix",weeds:"",products:[]});else return;
+  else if(b.id==="addM")cfg.mixes.push(newMix(uid(),"New mix"));else return;
   saveCfg();setView()});
 $("#set").addEventListener("change",async e=>{if(e.target.id!=="lf"||!e.target.files[0])return;const f=e.target.files[0];try{const data=parseLayer(await f.text(),f.name);L.geoJSON(data);cfg.layers.push({name:f.name,stop:layerStop,data});await put("cfg",cfg);drawLayers();setView()}catch(x){say("Could not read that layer","Use a KML or GeoJSON file in latitude and longitude. Unzip KMZ files first.")}});
 
@@ -455,7 +525,7 @@ const go=(v,quiet)=>{$$(".view").forEach(x=>x.classList.toggle("on",x.id===v));$
 $("nav").onclick=e=>{const b=e.target.closest("button");if(b)go(b.dataset.v)};
 new ResizeObserver(()=>map.invalidateSize()).observe($("#map"));
 (async()=>{
-  try{const c=await get("cfg");if(c)cfg={...fresh(),...c};const a=await get("active");
+  try{const c=await get("cfg");if(c){cfg={...fresh(),...c};cfg.mixes=cfg.mixes.map(m=>({...newMix(),...m}));cfg.sections=cfg.sections.map(x=>({gpm:"",...x}))}const a=await get("active");
     if(a?.sim){a.end=a.pts.at(-1)?.[2]||a.start;await put("job:"+a.id,a);await del("active")}
     else if(a){job=a;on=0;const z=a.pts.at(-1);if(z){z[3]=-1;last={lat:z[0],lon:z[1],t:z[2],acc:0}}$("#road").value=a.roads.at(-1)}
   }catch(e){saveFailed=true}
